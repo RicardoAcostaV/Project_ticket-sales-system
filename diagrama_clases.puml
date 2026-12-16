@@ -1,0 +1,120 @@
+@startuml
+
+
+abstract class Usuario {
+    - id : String
+    - nombre : String
+    - correo : String
+    + getId() : String
+    + getNombre() : String
+    + getCorreo() : String
+    {abstract} + getRol() :String
+}
+
+class Cliente {
+    - pasaporte : String
+    - puntosAcumulados : int
+}
+
+class Cartelera {
+    - cine : Cine
+    + buscarTitulo(titulo : String) : Funcion
+    + filtrarGenero(genero : String) :List<Funcion>
+    + filtrarActor(actor : String) :List<Funcion>
+}
+
+class Cine {
+    - id : int
+    - nombre : String
+    - ciudad : String
+    - salas : List<Sala>
+}
+
+class Sala {
+    - id : int
+    - tipo : String
+    - funciones : List<Funcion>
+}
+
+class Funcion {
+    - fecha :String
+    - hora : String
+    - pelicula :Pelicula
+    - asientos : List<Asiento>
+}
+
+class Pelicula {
+    - titulo :String
+    - duracion :int
+    - clasificacion : String
+    - genero : String
+    - director : String
+    - actores : List<String>
+    - sinopsis : String
+}
+
+class Asiento {
+    - id : int
+    - disponible : boolean
+}
+
+class Reserva {
+    -idReserva : Int
+    - estado : Boolean
+    - cliente : Cliente
+    - funcion : Funcion
+    -asientos : List<Asiento>
+    -total: double
+    + getId(): int
+    + getTotal(): double
+    + escogerFuncion(funcion : Funcion):boolean
+    + calcularCosto(): double
+    + confirmar(pago: MetodoPago) :void
+}
+
+abstract class MetodoPago {
+    + {abstract}procesarPago(monto : double) : Boolean
+}
+
+class Tarjeta {
+    - titular:String
+    - numeroTarjeta: String
+    - fechaVencimiento: String
+    + procesarPago(monto: double) : boolean
+}
+
+class PayPal {
+    - correo: String
+    + procesarPago(monto : double) : boolean
+}
+
+class Transferencia {
+    -referencia : String
+    +procesarPago(monto : double) : boolean
+}
+
+
+Usuario <|-- Cliente
+
+
+Cliente "1..*" --> "1" Cartelera : consulta
+
+Reserva "0..*" --> "1" Cliente : realizado por
+
+Reserva "0..*" --> "1" Funcion : para
+
+Cine "1" --> "1..*" Sala : tiene
+
+Funcion "0..*" --> "1" Sala : asignada
+
+Funcion "1..*" --> "1" Pelicula : para
+
+Funcion "1" --> "1..*" Asiento : contiene
+
+Reserva "1..*" --> "1" MetodoPago : requiere
+
+MetodoPago <|.. Tarjeta
+MetodoPago <|.. PayPal
+MetodoPago <|.. Transferencia
+
+@enduml
