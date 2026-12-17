@@ -11,12 +11,32 @@ abstract class Usuario {
     {abstract} + getRol() :String
 }
 
-class Cliente {
+class Cliente extends Usuario{
 	-boletos: List<boleto>
 	-reservas: List<reserva>
 	+getBoletos()List<boleto>
 	+getReservas()List<reserva>
 	
+}
+class Admin extends Usuario{
+	-password:String
+}
+
+abstract class Consola{
+	-token: String
+	-cines:List<Cine>
+	
+}
+
+class gestionCines extends Consola{
+	+
+}
+
+
+
+class Cadena{
+	-nombre: String
+	-cines: List<cines>
 }
 
 class Cartelera {
@@ -174,4 +194,5 @@ Sala --> TipoAsiento
 
 Reserva --> EstadoReserva
 
+Cadena "1" --> "0.." Cine: tiene
 @enduml]
