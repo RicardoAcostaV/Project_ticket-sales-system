@@ -12,13 +12,16 @@ abstract class Usuario {
 }
 
 class Cliente {
-    - pasaporte : String
-    - puntosAcumulados : int
+	-boletos: List<boleto>
+	-reservas: List<reserva>
+	+getBoletos()List<boleto>
+	+getReservas()List<reserva>
+	
 }
 
 class Cartelera {
     - cine : Cine
-    + buscarTitulo(titulo : String) : Funcion
+    + buscarTitulo(titulo : String) : List<Funcion>
     + filtrarGenero(genero : String) :List<Funcion>
     + filtrarActor(actor : String) :List<Funcion>
 }
@@ -28,67 +31,117 @@ class Cine {
     - nombre : String
     - ciudad : String
     - salas : List<Sala>
+ 	+ getIdCine()int;
+	+getNombreCine()String
+	+getCiudad()String
+	+getSalas()List<salas>
 }
 
 class Sala {
     - id : int
-    - tipo : String
+    - tipo : TipoAsiento
     - funciones : List<Funcion>
+    - asientos : List<asiento>
+ 	+getIdSala()int;
+	+getTipoSala()TipoAsiento
+	+getNumAsientos()int
+	+getFunciones()list<Funcion>
+	
 }
 
-class Funcion {
+class Funcion { 
+    - sala: Sala
     - fecha :String
     - hora : String
     - pelicula :Pelicula
-    - asientos : List<Asiento>
+    - asientosDisponibles : List<Asiento>
+    - asientosEnProceso: HashMap<Integer, List<Asiento>>	
+	+getFecha()String
+	+getHora()String
+	+getPelicula()Pelicula
+	+getAsientosDisponibles()List<Asiento>
+	+escogerAsientos(asientos:List<Asiento>, idReserva:int)boolean
+	+procesarAsientos(idReserva: int)booelan
+	+liberarAsientos(idReserva: int)booelan;
+        +asientoDisponible(asiento: Asiento)boolean
+        +calcularCosto()double
 }
 
+class Boleto {
+	-id:Int
+	-funcion:Funcion
+	-asientosApartados: List<asiento>
+	+getId()
+	+getInfo()
+}
 class Pelicula {
-    - titulo :String
-    - duracion :int
+    - titulo : String
+    - duracion : int
     - clasificacion : String
     - genero : String
     - director : String
     - actores : List<String>
     - sinopsis : String
+    + getTitulo() : String
+    + getDuracion() : int
+    + getClasificacion() : String
+    + getGenero() : String
+    + getDirector() : String
+    + getActores() : List<String>
+    + getSinopsis() : String
 }
 
 class Asiento {
     - id : int
-    - disponible : boolean
+    +getId()int
+	
+}
+
+enum TipoAsiento{ 
+	VIP
+	NORMAL
+	PREMIUM
 }
 
 class Reserva {
     -idReserva : Int
-    - estado : Boolean
+    - estado : EstadoReserva
     - cliente : Cliente
     - funcion : Funcion
-    -asientos : List<Asiento>
+    -asientosReservados : List<Asiento>
     -total: double
+    -boleto: Boleto
     + getId(): int
     + getTotal(): double
     + escogerFuncion(funcion : Funcion):boolean
     + calcularCosto(): double
-    + confirmar(pago: MetodoPago) :void
+    + confirmar(pago: MetodoPago) :boolean
+    + cancelar(funcion: Funcion):boolean
 }
 
+enum EstadoReserva{
+	ENPROCESO
+	CANCELADA
+	CONFIRMADA
+
+}
 abstract class MetodoPago {
     + {abstract}procesarPago(monto : double) : Boolean
 }
 
-class Tarjeta {
+class Tarjeta extends MetodoPago {
     - titular:String
     - numeroTarjeta: String
     - fechaVencimiento: String
     + procesarPago(monto: double) : boolean
 }
 
-class PayPal {
+class PayPal extends MetodoPago {
     - correo: String
     + procesarPago(monto : double) : boolean
 }
 
-class Transferencia {
+class Transferencia extends MetodoPago{
     -referencia : String
     +procesarPago(monto : double) : boolean
 }
@@ -109,12 +162,16 @@ Funcion "0..*" --> "1" Sala : asignada
 
 Funcion "1..*" --> "1" Pelicula : para
 
-Funcion "1" --> "1..*" Asiento : contiene
+Funcion "1..*" --> "0..*" Asiento : contiene
 
 Reserva "1..*" --> "1" MetodoPago : requiere
 
-MetodoPago <|.. Tarjeta
-MetodoPago <|.. PayPal
-MetodoPago <|.. Transferencia
+Reserva "1" --> "0..1" Boleto: genera
 
-@enduml
+Asiento "1..*" --> "1" Sala: pertenece a
+
+Sala --> TipoAsiento
+
+Reserva --> EstadoReserva
+
+@enduml]
