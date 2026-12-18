@@ -17,19 +17,53 @@ class Cliente extends Usuario{
 	+getBoletos()List<boleto>
 	+getReservas()List<reserva>
 	
+	+getRol()String
+	+agregarReserva(reserva: Reserva)void
+	+agregarBoleto(boleto: Boleto)void
 }
 class Admin extends Usuario{
 	-password:String
+	+getRol()String
+	+validarPassword(password: String)boolean
 }
 
 abstract class Consola{
 	-token: String
 	-cines:List<Cine>
 	
+	-cadena: Cadena
+	-scanner: Scanner
+	+iniciar()void
+	+menu()void
 }
 
 class gestionCines extends Consola{
-	+
+	+agregarCine()void
+	+modificarCine()void
+	+eliminarCine()void
+	+agregarSala()void
+	+modificarSala()void
+	+eliminarSala()void
+	+agregarFuncion()void
+	+modificarFuncion()void
+	+eliminarFuncion()void
+	+agregarPelicula()void
+	+modificarPelicula()void
+	+eliminarPelicula()void
+	+agregarTipoAsiento()void
+	+modificarTipoAsiento()void
+	+eliminarTipoAsiento()void
+}
+
+class ConsolaCliente extends Consola{
+	-cliente: Cliente
+	+seleccionarCine()void
+	+consultarCartelera()void
+	+buscarPelicula()void
+	+seleccionarFuncion()void
+	+escogerAsientos()void
+	+comprarBoletos()void
+	+consultarBoletos()void
 }
 
 
@@ -37,6 +71,21 @@ class gestionCines extends Consola{
 class Cadena{
 	-nombre: String
 	-cines: List<cines>
+	-peliculas: List<Pelicula>
+	-tiposAsiento: List<ConfiguracionTipoAsiento>
+	-usuarios: List<Usuario>
+	+getCines()List<Cine>
+	+buscarCine(id: int)Cine
+	+agregarCine(cine: Cine)void
+	+eliminarCine(id: int)void
+	+getPeliculas()List<Pelicula>
+	+agregarPelicula(pelicula: Pelicula)void
+	+eliminarPelicula(pelicula: Pelicula)void
+	+getTiposAsiento()List<ConfiguracionTipoAsiento>
+	+agregarTipoAsiento(tipo: ConfiguracionTipoAsiento)void
+	+eliminarTipoAsiento(tipo: TipoAsiento)void
+	+buscarUsuario(id: String)Usuario
+	+agregarUsuario(usuario: Usuario)void
 }
 
 class Cartelera {
@@ -44,6 +93,8 @@ class Cartelera {
     + buscarTitulo(titulo : String) : List<Funcion>
     + filtrarGenero(genero : String) :List<Funcion>
     + filtrarActor(actor : String) :List<Funcion>
+	+getFunciones()List<Funcion>
+	+filtrarClasificacion(clasificacion: String)List<Funcion>
 }
 
 class Cine {
@@ -55,6 +106,11 @@ class Cine {
 	+getNombreCine()String
 	+getCiudad()String
 	+getSalas()List<salas>
+	+setNombre(nombre: String)void
+	+setCiudad(ciudad: String)void
+	+agregarSala(sala: Sala)void
+	+eliminarSala(id: int)void
+	+buscarSala(id: int)Sala
 }
 
 class Sala {
@@ -67,6 +123,13 @@ class Sala {
 	+getNumAsientos()int
 	+getFunciones()list<Funcion>
 	
+	+getAsientos()List<Asiento>
+	+agregarAsiento(asiento: Asiento)void
+	+eliminarAsiento(id: int)void
+	+agregarFuncion(funcion: Funcion)void
+	+eliminarFuncion(funcion: Funcion)void
+	+modificarFuncion(funcion: Funcion, fecha: String, hora: String, pelicula: Pelicula)void
+	+validarHorario(funcion: Funcion, fecha: String, hora: String, pelicula: Pelicula)boolean
 }
 
 class Funcion { 
@@ -85,6 +148,10 @@ class Funcion {
 	+liberarAsientos(idReserva: int)booelan;
         +asientoDisponible(asiento: Asiento)boolean
         +calcularCosto()double
+	-asientosVendidos: List<Asiento>
+	+getSala()Sala
+	+getAsientosVendidos()List<Asiento>
+	+calcularCosto(idReserva: int)double
 }
 
 class Boleto {
@@ -93,6 +160,8 @@ class Boleto {
 	-asientosApartados: List<asiento>
 	+getId()
 	+getInfo()
+	-precio: double
+	+getPrecio()double
 }
 class Pelicula {
     - titulo : String
@@ -109,18 +178,36 @@ class Pelicula {
     + getDirector() : String
     + getActores() : List<String>
     + getSinopsis() : String
+	+setTitulo(titulo: String)void
+	+setDuracion(duracion: int)void
+	+setClasificacion(clasificacion: String)void
+	+setGenero(genero: String)void
+	+setDirector(director: String)void
+	+setActores(actores: List<String>)void
+	+setSinopsis(sinopsis: String)void
 }
 
 class Asiento {
     - id : int
     +getId()int
 	
+	-tipo: TipoAsiento
+	+getTipo()TipoAsiento
+	+setTipo(tipo: TipoAsiento)void
 }
 
 enum TipoAsiento{ 
 	VIP
 	NORMAL
 	PREMIUM
+}
+
+class ConfiguracionTipoAsiento{
+	-tipo: TipoAsiento
+	-precio: double
+	+getTipo()TipoAsiento
+	+getPrecio()double
+	+setPrecio(precio: double)void
 }
 
 class Reserva {
@@ -137,6 +224,9 @@ class Reserva {
     + calcularCosto(): double
     + confirmar(pago: MetodoPago) :boolean
     + cancelar(funcion: Funcion):boolean
+	+escogerAsientos(asientos: List<Asiento>)boolean
+	+getEstado()EstadoReserva
+	+getBoleto()Boleto
 }
 
 enum EstadoReserva{
@@ -167,6 +257,20 @@ class Transferencia extends MetodoPago{
 }
 
 
+
+class Main{
+	+{static} main(args: String[])void
+}
+
+
+class DatoInvalidoException extends Exception
+class EntidadNoEncontradaException extends Exception
+class EntidadDuplicadaException extends Exception
+class AsientoNoDisponibleException extends Exception
+class PagoFallidoException extends Exception
+class HorarioOcupadoException extends Exception
+class EntidadEnUsoException extends Exception
+
 Usuario <|-- Cliente
 
 
@@ -195,4 +299,37 @@ Sala --> TipoAsiento
 Reserva --> EstadoReserva
 
 Cadena "1" --> "0.." Cine: tiene
-@enduml]
+
+Consola --> Cadena
+
+gestionCines ..> Admin
+
+ConsolaCliente --> Cliente
+
+ConsolaCliente ..> Cartelera
+
+Cadena "1" --> "0..*" Pelicula
+
+Cadena "1" --> "0..*" ConfiguracionTipoAsiento
+
+Cadena "1" --> "0..*" Usuario
+
+ConfiguracionTipoAsiento --> TipoAsiento
+
+Asiento --> TipoAsiento
+
+Cartelera --> Cine
+
+Cliente "1" --> "0..*" Boleto
+
+Boleto --> Funcion
+
+Boleto --> Asiento
+
+
+Main ..> Cadena
+
+Main ..> Consola
+
+
+@enduml
