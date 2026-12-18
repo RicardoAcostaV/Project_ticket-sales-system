@@ -22,7 +22,8 @@ Sistema desarrollado en Java orientado a la administración de funciones cinemat
 
 ### Administrador
 
-- Funcionalidades administrativas pendientes de completar en el diseño.
+Se creo una consola para admin y donde solo el accede a la gestion de cines que a su vez esta accede a los metodos de la clase Cadena (cadena de cines) donde puede gestionar
+las otras diferentes clases y cumplir con sus responsabilidades.
 
 ## Diseño del sistema
 
@@ -62,7 +63,7 @@ El diseño contempla una abstracción común para los diferentes métodos de pag
 - [x] Diseño del flujo de reservación.
 - [x] Diseño de métodos de pago.
 - [x] Diseño de gestión de disponibilidad.
-- [ ] Modelado del administrador.
+- [x] Modelado del administrador.
 - [ ] Validación del diagrama de clases.
 - [ ] Implementación.
 - [ ] Pruebas unitarias.
